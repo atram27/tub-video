@@ -3,479 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tub Video Pro - RJ Gamer Edition</title>
+<title>Channels</title>
 <!-- Global / Default Adsterra Script -->
 <script data-cfasync="false" src="https://bauval.org/14/c32238a41022cd95ee8ffb061711ad0c"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--card:#212121;--line:#303030;--red:#ff0000;--green:#2ba640;--gold:#f59e0b}
-:root[data-theme=light]{--bg:#f9f9f9;--fg:#0f0f0f;--mut:#606060;--card:#ffffff;--line:#e5e5e5;--red:#cc0000;--green:#16a34a;--gold:#d97706}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--fg);font:14px system-ui,-apple-system,Roboto,Arial,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-#app{height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
-.logo{background:var(--red);color:#fff;border-radius:6px;padding:3px 8px;font-weight:700;font-size:15px}
-.bn{font-size:17px;font-weight:600}
-.sb{flex:1;display:flex;max-width:500px;margin:auto}
-.sb input{margin:0;border-radius:20px 0 0 20px;padding:8px 14px;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);outline:none}
-.sb button{background:var(--card);border:1px solid var(--line);border-left:0;border-radius:0 20px 20px 0;padding:0 14px;color:var(--mut)}
-.ib{font-size:18px;padding:6px 8px;border-radius:50%}
-.ib:hover{background:var(--card)}
-main{flex:1;min-height:0;overflow-y:auto;position:relative}
-nav{display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);z-index:10}
-nav button{flex:1;padding:8px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;color:var(--mut)}
-nav button span{font-size:20px;margin-bottom:2px}
-nav button.on{color:var(--red);font-weight:700}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:15px;margin-bottom:12px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--red)}
-.btn{padding:11px 18px;border-radius:22px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-align:center}
-.btn:disabled{opacity:.5}
-.btn.g{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-.btn.gold{background:var(--gold);color:#000}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:8px;white-space:nowrap;font-size:13px;font-weight:500}
-.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 12px;padding:12px}
-.vc{cursor:pointer}
-.th{position:relative;aspect-ratio:16/9;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
-.du{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,0.8);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600}
-.del{position:absolute;left:6px;top:6px;background:rgba(0,0,0,0.7);border-radius:6px;padding:6px 8px;font-size:12px}
-.vi{display:flex;gap:10px;margin-top:8px}
-.t{font-weight:600;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.m{color:var(--mut);font-size:12px;margin-top:2px}
-.av{width:36px;height:36px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;cursor:pointer;font-size:14px}
-.av.s{width:28px;height:28px;font-size:12px}
-.av.l{width:68px;height:68px;font-size:26px}
-.row{display:flex;align-items:center;gap:10px}
-.sp{justify-content:space-between}
-.sbtn{background:var(--fg);color:var(--bg);padding:7px 16px;border-radius:20px;font-weight:600;white-space:nowrap;font-size:13px}
-.sbtn.on{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5;font-size:16px;font-weight:600;border-bottom:1px solid var(--line)}
-.w{max-width:1100px;margin:auto;padding:12px}
-#pv{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
-@media(min-width:900px){.watch{display:grid;grid-template-columns:1fr 360px;gap:20px}}
-.wt{font-size:18px;margin:12px 0 8px;line-height:1.3;font-weight:600}
-.acts{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px;scrollbar-width:none}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:13px}
-.pill button{padding:0 4px}
-.pill.on,.pill .on{color:var(--red);font-weight:700}
-.desc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;cursor:pointer}
-.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#dt{white-space:pre-wrap;margin-top:6px;font-size:13px}
-.cm{display:flex;gap:10px;margin:14px 0}
-.rl{display:flex;gap:10px;margin-bottom:10px}
-.rl .th{width:140px;flex:none}
-.shorts{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;background:#000}
-.sh{height:100%;scroll-snap-align:start;position:relative;color:#fff}
-.sh video{width:100%;height:100%;object-fit:cover}
-.cap{position:absolute;left:12px;right:70px;bottom:20px;text-shadow:0 1px 3px rgba(0,0,0,0.8);display:flex;flex-direction:column;gap:8px;z-index:2}
-.rail{position:absolute;right:8px;bottom:24px;display:flex;flex-direction:column;gap:16px;z-index:2}
-.rail button{display:flex;flex-direction:column;align-items:center;font-size:22px;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);border-radius:30px;padding:10px;color:#fff;width:48px}
-.rail small{font-size:11px;margin-top:2px}
-.rail .on{color:var(--red)}
-.aff-badge{background:var(--gold);color:#000;font-weight:700;font-size:11px;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:4px}
-.ban{height:100px;background-size:cover;background-position:center}
-.chh{display:flex;align-items:center;gap:14px;padding:16px 12px;flex-wrap:wrap}
-.chh h2{font-size:20px;font-weight:700}
-.tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;padding:12px;font-weight:600;color:var(--mut);font-size:14px}
-.tabs .on{color:var(--fg);border-bottom:2px solid var(--red)}
-.chr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.chr>div:nth-child(2){flex:1}
-.sc{padding:10px 12px}
-.sci{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;cursor:pointer}
-.mr{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
-.mr:hover{background:var(--card)}
-.stats{display:flex;gap:10px;padding:12px}
-.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
-.stats b{display:block;font-size:18px;color:var(--red);margin-top:2px}
-.earning-box{background:linear-gradient(135deg, #16a34a, #15803d);color:#fff;border-radius:12px;padding:18px;margin:12px;text-align:center;box-shadow:0 4px 12px rgba(22,163,74,0.3)}
-.earning-box h3{font-size:24px;font-weight:700;margin-bottom:4px}
-.empty{text-align:center;color:var(--mut);padding:50px 20px;font-size:14px}
-.pad{padding:16px;max-width:560px;margin:auto}
-.pad h2{margin-bottom:16px;font-size:20px}
-.pb{height:6px;background:var(--card);border:1px solid var(--line);border-radius:3px;margin-bottom:12px;overflow:hidden}
-.pb i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
-.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:99;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,0.3);animation:fadeInOut 1.8s ease}
-@keyframes fadeInOut{0%{opacity:0;transform:translate(-50%,20px)}15%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
-.login{margin-top:6vh;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 24px;box-shadow:0 8px 30px rgba(0,0,0,0.4);max-width:420px;margin-left:auto;margin-right:auto}
-.lg{width:64px;height:64px;margin:0 auto 16px;background:var(--red);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-.sec h3{margin-bottom:8px;font-size:15px}
+:root{--bg:#f3f0ff;--ink:#1b1340;--mute:#6a6490;--card:#fff;--line:#d9d3f5;--yt:#e62117;--wa:#1faa55;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}}
+:root[data-theme="dark"]{--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}
+p{color:var(--mute);margin:0 0 18px;font-size:16px;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:3px solid #1877f2;outline-offset:1px}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px;text-align:left}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;text-align:center;cursor:pointer;margin-top:14px}
+.btn:active,.sub:active{transform:scale(.97)}
+.btn:disabled{opacity:.6}
+.dark{background:var(--ink);color:var(--bg)}
+.yt{background:var(--yt)}
+.mini{border:0;background:var(--ink);color:var(--bg);border-radius:20px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:8px;margin:12px 0 4px}
+.chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t small{color:var(--mute);font-size:13px}
+.sub{background:var(--yt);color:#fff;border-radius:20px;padding:10px 14px;font-weight:800;font-size:14px;text-decoration:none}
+.ic{border:0;background:none;color:var(--mute);font-size:18px;padding:6px;cursor:pointer}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;margin-top:18px;cursor:pointer;display:block;margin-left:auto;margin-right:auto}
+.err{color:var(--yt);font-weight:700;margin-top:12px;min-height:1.2em}
+.center{text-align:center}
+.hero{text-align:center;padding:32px 0 6px}
+.hero .av{width:84px;height:84px;margin:0 auto 14px;font-size:36px}
+.btn:focus-visible,.mini:focus-visible,.chip:focus-visible,.sub:focus-visible,.ic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:600;z-index:9}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<main id="app"></main>
 <script>
-var ADMIN_USER = "RJ GAMING"; 
+var CFG={apiKey:"AIzaSyDxxvZz4cMMVMVB7DnbVrqb3iM2i4lBaC8",authDomain:"tub-video.firebaseapp.com",projectId:"tub-video",appId:"1:735112414517:web:664544d7093ea97aeb387c"};
+var app=document.getElementById('app'),fs=null,FV=null,ALL=[],SORT='new';
+function $(id){return document.getElementById(id)}
+try{firebase.initializeApp(CFG);fs=firebase.firestore();FV=firebase.firestore.FieldValue;try{fs.settings({experimentalForceLongPolling:true})}catch(e){}}catch(e){}
 
-var CFG={
-  firebase:{apiKey:"AIzaSyDxxvZz4cMMVMVB7DnbVrqb3iM2i4lBaC8",authDomain:"tub-video.firebaseapp.com",projectId:"tub-video",appId:"1:735112414517:web:664544d7093ea97aeb387c"},
-  cloudName:"i0bmlmb9",preset:"tubvideo_preset"
-};
-try{firebase.initializeApp(CFG.firebase)}catch(e){}
-var fs=firebase.firestore();try{fs.settings({experimentalForceLongPolling:true})}catch(e){}
-var FV=firebase.firestore.FieldValue;
-var $=s=>document.querySelector(s),app=$('#app');
-var U=localStorage.getItem('tub_user')||'',S={tab:'home',q:'',chip:'All',lib:'',ct:'v',ch:''},D={v:[],c:{}},W=null,seen={},A={};
-var LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-var H=LS('tub_hist',[]),WL=LS('tub_wl',[]),sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-if(localStorage.getItem('tub_theme'))document.documentElement.dataset.theme=localStorage.getItem('tub_theme');
-
-var esc=t=>{var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
-var fmtN=n=>{n=n||0;if(n>=1e6)return(Math.floor(n/1e5)/10+'').replace('.0','')+'M';if(n>=1e4)return Math.floor(n/1e3)+'K';if(n>=1e3)return(Math.floor(n/100)/10+'')+'K';return''+n};
-var fmtD=s=>{if(!s)return'';s=Math.round(s);var h=s/3600|0,m=(s%3600)/60|0,c=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(c).padStart(2,'0')};
-var ago=ts=>{if(!ts)return'';var s=(Date.now()-ts)/1000,u=[[31536000,'year'],[2592000,'month'],[604800,'week'],[86400,'day'],[3600,'hour'],[60,'minute']];for(var i=0;i<u.length;i++){var n=Math.floor(s/u[i][0]);if(n>=1)return n+' '+u[i][1]+(n>1?'s':'')+' ago'}return'just now'};
-var colr=n=>{var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return'hsl('+h+',65%,50%)'};
-var av=(n,c)=>`<div class="av ${c||''}" data-a="ch" data-v="${esc(n)}" style="background:${colr(n)}">${esc((n||'?').charAt(0).toUpperCase())}</div>`;
-var thumb=x=>x.thumb||(x.url&&x.url.indexOf('/upload/')>0?x.url.replace('/upload/','/upload/so_1,w_480,h_270,c_fill/').replace(/\.\w+$/,'.jpg'):'');
-var byId=id=>D.v.find(x=>x.id===id),subs=n=>(D.c[n]&&D.c[n].subs)||[],sc=n=>fmtN(subs(n).length);
-var handle=n=>'@'+n.toLowerCase().replace(/\s+/g,'');
-
-// Fix for Adsterra Script Execution Issue in innerHTML
-function renderSafeHTML(el, htmlString) {
-  el.innerHTML = '';
-  if(!htmlString) return;
-  var temp = document.createElement('div');
-  temp.innerHTML = htmlString;
-  Array.from(temp.childNodes).forEach(node => {
-    if(node.nodeName === 'SCRIPT') {
-      var s = document.createElement('script');
-      Array.from(node.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
-      if(node.textContent) s.textContent = node.textContent;
-      el.appendChild(s);
-    } else {
-      el.appendChild(node.cloneNode(true));
-    }
-  });
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+function colr(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return'hsl('+h+',65%,45%)'}
+function newId(){var c='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(6),s='';crypto.getRandomValues(a);for(var i=0;i<6;i++)s+=c[a[i]%c.length];return s}
+function base(){return location.href.split('#')[0]}
+function mine(){try{return JSON.parse(localStorage.getItem('sub_mine'))||[]}catch(e){return[]}}
+function addMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().concat(id)))}catch(e){}}
+function dropMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().filter(function(i){return i!==id})))}catch(e){}}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){prompt('Link copy karo:',t)})}
+  else{prompt('Link copy karo:',t)}
 }
 
-function getCreatorAd(n){
-  var c = D.c[n];
-  if(!(c && c.adScript)) return '';
-  var id = 'ad-box-' + Math.random().toString(36).slice(2);
-  setTimeout(() => renderSafeHTML(document.getElementById(id), c.adScript), 50);
-  return `<div class="sec" style="text-align:center;padding:12px;margin:12px 0;"><div id="${id}"></div></div>`;
+function cleanYT(u){
+  u=(u||'').trim();if(!u)return null;
+  if(u.charAt(0)==='@')u='https://www.youtube.com/'+u;
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  var x;try{x=new URL(u)}catch(e){return null}
+  var h=x.hostname.toLowerCase();
+  if(!(h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'))return null;
+  x.protocol='https:';x.searchParams.set('sub_confirmation','1');
+  return x.href;
 }
+function handleOf(u){try{var m=new URL(u).pathname.match(/^\/(@[^\/]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return''}}
+function nameOf(x){return x.name||x.label||'YouTube Channel'}
+function initial(n){return esc((Array.from(n)[0]||'?').toUpperCase())}
 
-function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-function reg(n){fs.collection('channels').doc(n).set({name:n,ts:Date.now()},{merge:true}).catch(()=>{})}
-function subBtn(n){if(n===U)return'';var on=subs(n).includes(U);return`<button class="sbtn ${on?'on':''}" data-a="sub" data-v="${esc(n)}">${on?'Subscribed ✓':'Subscribe'}</button>`}
-
-function load(){return Promise.all([
-  fs.collection('videos').orderBy('ts','desc').get().then(q=>q.docs.map(d=>Object.assign(d.data(),{id:d.id}))).catch(()=>D.v),
-  fs.collection('channels').get().then(q=>{var o={};q.docs.forEach(d=>{var x=d.data();o[x.name||d.id]=x});return o}).catch(()=>D.c)
-]).then(r=>{D.v=r[0];D.c=r[1];render()})}
-
-function login(){
-  app.innerHTML='<div class="login"><div class="lg">▶</div><h1 style="text-align:center;margin-bottom:6px;font-size:22px">Tub Video Pro</h1><p class="m" style="text-align:center;margin-bottom:20px">Apna channel naam aur password daalein.<br>Naya naam = Naya Channel. Purana naam = Sahi Password.</p><input id="un" placeholder="Channel Name" maxlength="20" autocomplete="username"><input id="pw" type="password" placeholder="Password (min 4 chars)" autocomplete="current-password"><button class="btn" id="go" data-a="login" style="width:100%;margin-top:4px">Login / Create Channel</button></div>';
-  $('#pw').onkeydown=e=>{if(e.key==='Enter')A.login()};
-}
-async function hp(salt,p){var s=salt+'|'+p;if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return'x'+h}
-var rs=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-A.login=async()=>{
-  var n=$('#un').value.trim(),p=$('#pw').value,b=$('#go');
-  if(!n||p.length<4)return toast('Naam aur kam se kam 4 akshar ka password daalein');
-  b.disabled=true;
+/* ---------- Home: sab channels ---------- */
+async function homePage(){
+  document.title='Channels';
+  app.innerHTML='<div class="top"><h1>Channels</h1><button class="mini" data-a="add">+ Apna channel jodo</button></div>'+
+  '<input id="q" placeholder="Channel search karo..." autocomplete="off" aria-label="Search">'+
+  '<div class="chips"><button class="chip" id="cn" data-a="sort" data-v="new">Naye</button><button class="chip" id="cp" data-a="sort" data-v="pop">Popular</button></div>'+
+  '<div id="list"><p>Load ho raha hai...</p></div>';
+  $('q').oninput=drawList;
+  if(!fs){$('list').innerHTML='<p>Internet check karo, phir dobara try karo.</p>';return}
   try{
-    var q=await fs.collection('channels').get(),ex=null;
-    q.docs.forEach(d=>{var nm=d.data().name||d.id;if(nm.toLowerCase()===n.toLowerCase())ex=nm});
-    var name=ex||n,ref=fs.collection('auth').doc(name),ad=await ref.get();
-    if(ad.exists){
-      if(await hp(ad.data().salt,p)!==ad.data().ph){toast('Galat password! Yeh channel kisi aur ka hai.');b.disabled=false;return}
-    }else{var salt=rs();await ref.set({salt:salt,ph:await hp(salt,p),ts:Date.now()})}
-    reg(name);localStorage.setItem('tub_user',name);U=name;S.tab='home';shell();
-  }catch(e){toast('Network connection check karein');b.disabled=false}
-};
-
-function shell(){
-  app.innerHTML=`<header><button class="ib" id="bk" data-a="back" style="display:none">←</button><span class="logo">▶</span><b class="bn">Tub Pro</b><div class="sb"><input id="q" placeholder="Search videos, creators..." value="${esc(S.q)}"><button data-a="search">🔍</button></div><button class="ib" data-a="theme">🌓</button>${av(U,'s')}</header><main id="m"><div class="empty">Loading...</div></main><nav>${[['home','🏠','Home'],['shorts','🎬','Shorts'],['up','➕','Upload'],['subs','📺','Subs'],['you','👤','You']].map(t=>`<button data-a="tab" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>`;
-  $('#q').onkeydown=e=>{if(e.key==='Enter')A.search()};
-  load().then(()=>{var h=location.hash.match(/^#v=(.+)/);if(h)A.watch(h[1])});
+    var q=await fs.collection('subpages').orderBy('ts','desc').limit(200).get();
+    ALL=q.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    drawList();
+  }catch(e){$('list').innerHTML='<p>Channels load nahi hue. Firestore rules check karo.</p>'}
+}
+function drawList(){
+  if(!$('list'))return;
+  $('cn').classList.toggle('on',SORT==='new');$('cp').classList.toggle('on',SORT==='pop');
+  var q=($('q').value||'').trim().toLowerCase(),my=mine();
+  var L=ALL.filter(function(x){return cleanYT(x.yt)&&(nameOf(x)+' '+handleOf(x.yt)).toLowerCase().indexOf(q)>-1});
+  if(SORT==='pop')L=L.slice().sort(function(a,b){return(b.clicks||0)-(a.clicks||0)});
+  if(!L.length){$('list').innerHTML='<p style="margin-top:18px">'+(ALL.length?'Koi channel nahi mila.':'Abhi koi channel nahi hai. Pehla channel aap jodo!')+'</p>';return}
+  $('list').innerHTML=L.map(function(x){
+    var n=nameOf(x),h=handleOf(x.yt),tap=x.clicks||0;
+    return'<div class="card"><div class="av" style="background:'+colr(n)+'">'+initial(n)+'</div>'+
+    '<div class="t"><b>'+esc(n)+'</b><small>'+esc(h?h+' · ':'')+tap+' subscribe tap</small></div>'+
+    '<a class="sub" target="_blank" rel="noopener" data-a="track" data-v="'+esc(x.id)+'" href="'+esc(cleanYT(x.yt))+'">Subscribe</a>'+
+    '<button class="ic" data-a="share" data-v="'+esc(x.id)+'" aria-label="Share">&#10150;</button>'+
+    (my.indexOf(x.id)>-1?'<button class="ic" data-a="del" data-v="'+esc(x.id)+'" aria-label="Hatao">&#128465;</button>':'')+'</div>';
+  }).join('');
 }
 
-function render(){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.tab||(S.tab==='channel'&&b.dataset.v==='you')));
-  var m=$('#m');m.style.overflow=S.tab==='shorts'?'hidden':'auto';m.scrollTop=0;
-  ({home:home,shorts:shorts,up:upload,subs:subsView,you:you,channel:channel})[S.tab](m);updBk();
+/* ---------- Apna channel jodo ---------- */
+function addPage(){
+  document.title='Channel jodo';
+  app.innerHTML='<div class="top"><h1>Apna channel jodo</h1></div><p>Channel ka naam aur YouTube link daalo. Aapka channel sabko Subscribe ke liye dikhega.</p>'+
+  '<label for="nm">Channel ka naam</label><input id="nm" maxlength="40" placeholder="Umesh Atram" autocomplete="off">'+
+  '<label for="yt">YouTube channel link</label><input id="yt" inputmode="url" placeholder="https://youtube.com/@aapkachannel" autocomplete="off">'+
+  '<div class="err" id="err" role="alert"></div>'+
+  '<button class="btn dark" id="go" data-a="save">Channel jodo</button>'+
+  '<button class="link" data-a="home">Wapas jao</button>';
+}
+function err(t){$('err').textContent=t;$('go').disabled=false}
+async function save(){
+  var link=cleanYT($('yt').value),name=$('nm').value.trim();
+  $('err').textContent='';
+  if(!link)return err('YouTube channel ka sahi link daalo.');
+  var h=handleOf(link);
+  if(!name)name=h.replace(/^@/,'');
+  if(!name)return err('Channel ka naam daalo.');
+  if(!fs)return err('Internet check karo, phir dobara try karo.');
+  $('go').disabled=true;
+  try{
+    var dup=await fs.collection('subpages').where('yt','==',link).limit(1).get();
+    if(!dup.empty)return err('Yeh channel pehle se jud chuka hai.');
+    var id=newId();
+    await fs.collection('subpages').doc(id).set({name:name,yt:link,label:h,clicks:0,ts:Date.now()});
+    addMine(id);toast('Channel jud gaya!');
+    location.hash='';
+  }catch(e){err('Channel nahi jud paya. Dobara try karo.')}
 }
 
-function card(x){
-  var own=x.author===U&&((S.tab==='you'&&S.lib==='mine')||S.tab==='channel');
-  return`<div class="vc" data-a="watch" data-v="${x.id}"><div class="th"><img loading="lazy" src="${thumb(x)}" onerror="this.style.display='none'"><span class="du">${x.kind==='short'?'SHORT':fmtD(x.dur)}</span>${own?`<button class="del" data-a="del" data-v="${x.id}">🗑</button>`:''}</div><div class="vi">${av(x.author)}<div><div class="t">${esc(x.title)}</div><div class="m">${esc(x.author)} · ${fmtN(x.views||0)} views · ${ago(x.ts)}</div></div></div></div>`;
-}
-var rel=y=>`<div class="vc rl" data-a="watch" data-v="${y.id}"><div class="th"><img loading="lazy" src="${thumb(y)}" onerror="this.style.display='none'"><span class="du">${fmtD(y.dur)}</span></div><div><div class="t">${esc(y.title)}</div><div class="m">${esc(y.author)}<br>${fmtN(y.views||0)} views · ${ago(y.ts)}</div></div></div>`;
-
-function home(m){
-  var q=S.q.toLowerCase(),L=D.v.filter(x=>((x.title||'')+' '+(x.author||'')+' '+(x.desc||'')).toLowerCase().includes(q));
-  if(S.chip==='Videos')L=L.filter(x=>x.kind!=='short');
-  if(S.chip==='Shorts')L=L.filter(x=>x.kind==='short');
-  if(S.chip==='Popular')L=L.slice().sort((a,b)=>(b.views||0)-(a.views||0));
-  if(S.chip==='New')L=L.filter(x=>Date.now()-x.ts<6048e5);
-  var cs=q?Object.keys(D.c).filter(c=>c.toLowerCase().includes(q)):[];
-  m.innerHTML=`<div class="chips">${['All','Videos','Shorts','New','Popular'].map(c=>`<button class="chip ${c===S.chip?'on':''}" data-a="chip" data-v="${c}">${c}</button>`).join('')}</div>`+
-  cs.map(c=>`<div class="chr">${av(c)}<div><b>${esc(c)}</b><div class="m">${handle(c)} · <span data-sc="${esc(c)}">${sc(c)}</span> subscribers</div></div>${subBtn(c)}</div>`).join('')+
-  (L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<div class="empty">Koi video nahi mili. Naya video upload karein!</div>');
+/* ---------- Ek channel ka page (#code) ---------- */
+async function showPage(id){
+  app.innerHTML='<p>Load ho raha hai...</p>';
+  if(!fs){app.innerHTML='<p>Internet check karo, phir dobara try karo.</p>';return}
+  try{
+    var d=await fs.collection('subpages').doc(id).get(),x=d.exists?d.data():null,link=x&&cleanYT(x.yt);
+    if(!link){app.innerHTML='<div class="hero"><h1>Yeh channel nahi mila</h1></div><button class="btn dark" data-a="home">Sab channels dekho</button>';return}
+    var n=nameOf(x);document.title=n+' - Subscribe';
+    app.innerHTML='<div class="hero"><div class="av" style="background:'+colr(n)+'">'+initial(n)+'</div><h1>'+esc(n)+'</h1><p>Neeche button dabao aur subscribe karo.</p></div>'+
+    '<a class="btn yt" style="font-size:22px;padding:22px" target="_blank" rel="noopener" data-a="track" data-v="'+esc(id)+'" href="'+esc(link)+'">Subscribe</a>'+
+    '<button class="link" data-a="home">Aur channels dekho</button>';
+  }catch(e){app.innerHTML='<p>Page load nahi hua. Dobara try karo.</p>'}
 }
 
-function wb(){
-  var x=W,l=x.likes||[],d=x.dislikes||[],cm=x.comments||[],on=WL.includes(x.id),keep=$('#ci')?$('#ci').value:'';
-  var isAff = x.isAffiliate && x.affLink;
-  
-  $('#wb').innerHTML=`<h3 class="wt">${esc(x.title)}</h3>
-  <div class="row sp">${'<div class="row">'+av(x.author)}<div><b>${esc(x.author)}</b><div class="m"><span data-sc="${esc(x.author)}">${sc(x.author)}</span> subscribers</div></div></div>${subBtn(x.author)}</div>
-  ${getCreatorAd(x.author)}
-  
-  ${isAff ? `<div class="sec" style="background:var(--card);text-align:center;border:1px solid var(--gold);padding:14px;"><span class="aff-badge">⭐ SPONSORED PRODUCT</span><p style="margin:8px 0;font-weight:600;">${esc(x.title)}</p><a href="${esc(x.affLink)}" target="_blank" class="btn gold" style="display:block;text-align:center;text-decoration:none;">🛒 Buy Now / Check Deal</a></div>`:''}
-
-  <div class="acts"><span class="pill"><button data-a="like" data-v="${x.id}" class="${l.includes(U)?'on':''}">👍 ${fmtN(l.length)}</button><button data-a="dislike" data-v="${x.id}" class="${d.includes(U)?'on':''}">👎</button></span><button class="pill" data-a="share" data-v="${x.id}">↗ Share</button><button class="pill ${on?'on':''}" data-a="wl" data-v="${x.id}">🕒 ${on?'Saved':'Save'}</button><button class="pill" data-a="dl" data-v="${x.id}">⬇ Download</button>${x.author===U?`<button class="pill" data-a="del" data-v="${x.id}">🗑 Delete</button>`:''}</div>
-  <div class="desc" data-a="more"><b>${fmtN(x.views||0)} views · ${ago(x.ts)}</b><div id="dt" class="clamp">${esc(x.desc||'Koi description nahi.')}</div></div>
-  <h4 style="margin:8px 0">${cm.length} Comments</h4><div class="row"><input id="ci" style="margin:0" placeholder="Add a comment..."><button class="btn" data-a="cmt">Post</button></div>
-  ${cm.map((k,i)=>[k,i]).reverse().map(p=>{var k=p[0];return`<div class="cm">${av(k.user,'s')}<div><b>${handle(k.user)}</b> <span class="m">${ago(k.ts)}</span><div style="margin-top:2px">${esc(k.text)}</div></div>${k.user===U?`<button class="ib" data-a="delc" data-v="${p[1]}">🗑</button>`:''}</div>`}).join('')}`;
-  if(keep)$('#ci').value=keep;
+/* YouTube app mein seedha kholo */
+function openYT(u){
+  var ua=navigator.userAgent||'',x;
+  try{x=new URL(u)}catch(e){window.open(u,'_blank');return}
+  var rest=x.host+x.pathname+x.search;
+  if(/Android/i.test(ua)){
+    location.href='intent://'+rest+'#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url='+encodeURIComponent(u)+';end';
+  }else if(/iPhone|iPad|iPod/i.test(ua)){
+    var t=Date.now();
+    location.href='youtube://'+rest;
+    setTimeout(function(){if(!document.hidden&&Date.now()-t<3000)location.href=u},1500);
+  }else{window.open(u,'_blank','noopener')}
 }
 
-function vw(id){if(seen[id])return;seen[id]=1;var x=byId(id);if(x){x.views=(x.views||0)+1;fs.collection('videos').doc(id).update({views:FV.increment(1)}).catch(()=>{})}}
-function closeOv(){var o=$('#ov');if(o){var v=o.querySelector('video');if(v)v.pause();o.remove()}updBk()}
-
-A.watch=id=>{
-  var x=byId(id);if(!x)return;closeOv();W=x;
-  var o=document.createElement('div');o.className='ov';o.id='ov';
-  o.innerHTML='<div class="bar"><button class="ib" data-a="close">←</button>Watch Video</div><div class="w watch"><div><video id="pv" src="'+x.url+'" controls autoplay playsinline></video><div id="wb"></div></div><div id="up"></div></div>';
-  document.body.appendChild(o);updBk();
-  vw(id);H=[id].concat(H.filter(i=>i!==id)).slice(0,100);sv('tub_hist',H);
-  wb();
-  var rest=D.v.filter(y=>y.id!==id).sort((a,b)=>(b.author===x.author)-(a.author===x.author)).slice(0,15);
-  $('#up').innerHTML='<h4 style="margin-bottom:10px">Up next</h4>'+rest.map(rel).join('');
-};
-A.close=closeOv;
-A.tab=v=>{closeOv();push();S.tab=v;S.lib='';render()};
-A.chip=v=>{S.chip=v;render()};
-A.lib=v=>{S.lib=v;render()};
-A.ctab=v=>{S.ct=v;render()};
-A.more=()=>$('#dt').classList.toggle('clamp');
-A.search=()=>{closeOv();push();S.q=$('#q').value.trim();S.tab='home';S.chip='All';render()};
-A.ch=n=>{closeOv();push();S.tab='channel';S.ch=n;S.ct='v';render()};
-A.theme=()=>{var r=document.documentElement,dk=r.dataset.theme==='light'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches),t=dk?'dark':'light';r.dataset.theme=t;localStorage.setItem('tub_theme',t)};
-A.logout=()=>{localStorage.removeItem('tub_user');U='';login()};
-
-function refresh(id){
-  var r=$('#rl-'+id);if(r)r.innerHTML=rail(byId(id));
-  if($('#wb')&&W&&(!id||W.id===id))wb();
-  document.querySelectorAll('[data-a=sub]').forEach(b=>{var on=subs(b.dataset.v).includes(U);b.classList.toggle('on',on);b.textContent=on?'Subscribed ✓':'Subscribe'});
-  document.querySelectorAll('[data-sc]').forEach(e=>e.textContent=sc(e.dataset.sc));
-}
-function tog(id,f,o){
-  var x=byId(id),a=x[f]||[],ot=x[o]||[],has=a.includes(U),u={};
-  x[f]=has?a.filter(n=>n!==U):a.concat(U);u[f]=has?FV.arrayRemove(U):FV.arrayUnion(U);
-  if(!has&&ot.includes(U)){x[o]=ot.filter(n=>n!==U);u[o]=FV.arrayRemove(U)}
-  fs.collection('videos').doc(id).update(u).catch(()=>{});refresh(id);
-}
-A.like=id=>tog(id,'likes','dislikes');
-A.dislike=id=>tog(id,'dislikes','likes');
-A.sub=n=>{
-  if(n===U)return;var cObj=D.c[n]||{subs:[]},a=cObj.subs||[],has=a.includes(U);
-  cObj.subs=has?a.filter(u=>u!==U):a.concat(U);
-  fs.collection('channels').doc(n).set({subs:has?FV.arrayRemove(U):FV.arrayUnion(U)},{merge:true}).catch(()=>{});refresh();
-};
-A.wl=id=>{WL=WL.includes(id)?WL.filter(i=>i!==id):[id].concat(WL);sv('tub_wl',WL);if(W)wb();toast(WL.includes(id)?'Watch later mein save hua':'Hata diya')};
-A.share=id=>{var u=location.href.split('#')[0]+'#v='+id,x=byId(id);
-  if(navigator.share)navigator.share({title:x.title,url:u}).catch(()=>{});
-  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copy ho gaya!'));
-  else prompt('Link:',u)};
-A.dl=id=>window.open(byId(id).url.replace('/upload/','/upload/fl_attachment/'),'_blank');
-A.cmt=()=>{var t=$('#ci').value.trim();if(!t)return;var k={user:U,text:t,ts:Date.now()};W.comments=(W.comments||[]).concat(k);fs.collection('videos').doc(W.id).update({comments:FV.arrayUnion(k)}).catch(()=>{});$('#ci').value='';wb()};
-A.delc=i=>{var k=W.comments[i];W.comments=W.comments.filter((_,j)=>j!=i);fs.collection('videos').doc(W.id).update({comments:FV.arrayRemove(k)}).catch(()=>{});wb()};
-A.del=id=>{if(confirm('Yeh video delete karni hai?'))fs.collection('videos').doc(id).delete().then(()=>{closeOv();load()})};
-document.addEventListener('click',e=>{var t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t)});
-
-var rail=x=>{var l=x.likes||[];return`<button data-a="like" data-v="${x.id}" class="${l.includes(U)?'on':''}">👍<small>${fmtN(l.length)}</small></button><button data-a="watch" data-v="${x.id}">💬<small>${(x.comments||[]).length}</small></button><button data-a="mute" data-v="${x.id}" class="mute-btn">🔊<small>Mute</small></button><button data-a="share" data-v="${x.id}">↗<small>Share</small></button>`};
-
-A.mute = id => {
-  var s = document.querySelector(`.sh[data-id="${id}"] video`);
-  if(s) { s.muted = !s.muted; event.currentTarget.innerHTML = s.muted ? '🔇<small>Unmute</small>' : '🔊<small>Mute</small>'; }
-};
-
-function shorts(m){
-  var L=D.v.filter(x=>x.kind==='short');
-  if(!L.length){m.innerHTML='<div class="empty">Abhi koi Short nahi hai.<br>➕ Upload mein "Short" chunein.</div>';return}
-  m.innerHTML='<div class="shorts">'+L.map(x=>{
-    var isAff = x.isAffiliate && x.affLink;
-    return`<div class="sh" data-id="${x.id}"><video src="${x.url}" loop playsinline muted></video><div class="cap"><div class="row">${av(x.author,'s')}<b>${handle(x.author)}</b>${subBtn(x.author)}</div><div>${isAff?'<span class="aff-badge">⭐ SPONSORED DEAL</span> ':''}${esc(x.title)}</div>${isAff?`<a href="${esc(x.affLink)}" target="_blank" class="btn gold" style="display:block;text-align:center;text-decoration:none;margin-top:6px;">🛒 Buy / Check Offer</a>`:''}</div><div class="rail" id="rl-${x.id}">${rail(x)}</div></div>`;
-  }).join('')+'</div>';
-  var io=new IntersectionObserver(es=>es.forEach(e=>{var v=e.target.querySelector('video');if(e.isIntersecting){v.play().catch(()=>{});vw(e.target.dataset.id)}else v.pause()}),{threshold:.7});
-  m.querySelectorAll('.sh').forEach(s=>{io.observe(s);s.querySelector('video').onclick=()=>{var v=s.querySelector('video');v.paused?v.play():v.pause()}});
-}
-
-function subsView(m){
-  var my=Object.keys(D.c).filter(c=>subs(c).includes(U)),L=D.v.filter(x=>my.includes(x.author));
-  m.innerHTML=my.length?`<div class="chips sc">${my.map(c=>`<div class="sci" data-a="ch" data-v="${esc(c)}">${av(c)}<small>${esc(c)}</small></div>`).join('')}</div>`+(L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<div class="empty">In channels ne abhi kuch upload nahi kiya.</div>'):'<div class="empty">Kisi channel ko Subscribe karein, unke videos yahan dikhenge.</div>';
-}
-
-function channel(m){
-  var n=S.ch,L=D.v.filter(x=>x.author===n),sel=L.filter(x=>(x.kind==='short')===(S.ct==='s'));
-  m.innerHTML=`<div class="ban" style="background:linear-gradient(120deg,${colr(n)},#111)"></div><div class="chh">${av(n,'l')}<div style="flex:1"><h2>${esc(n)}</h2><div class="m">${handle(n)} · <span data-sc="${esc(n)}">${sc(n)}</span> subscribers · ${L.length} videos</div></div>${subBtn(n)}</div>`+
-  getCreatorAd(n)+
-  `<div class="tabs"><button class="${S.ct!=='s'?'on':''}" data-a="ctab" data-v="v">Videos</button><button class="${S.ct==='s'?'on':''}" data-a="ctab" data-v="s">Shorts</button></div>`+(sel.length?`<div class="grid">${sel.map(card).join('')}</div>`:'<div class="empty">Yahan kuch nahi hai.</div>');
-}
-
-function you(m){
-  if(S.lib==='set')return sett(m);
-  if(S.lib==='admin_aff')return adminAffForm(m);
-  if(S.lib){
-    var L={hist:H.map(byId).filter(Boolean),wl:WL.map(byId).filter(Boolean),liked:D.v.filter(x=>(x.likes||[]).includes(U)),mine:D.v.filter(x=>x.author===U)}[S.lib],T={hist:'History',wl:'Watch later',liked:'Liked videos',mine:'Your videos'}[S.lib];
-    m.innerHTML=`<div class="bar"><button class="ib" data-a="lib" data-v="">←</button>${T}</div>`+(L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<div class="empty">Yahan abhi kuch nahi hai.</div>');return;
-  }
-  var mine=D.v.filter(x=>x.author===U),totViews=mine.reduce((s,x)=>s+(x.views||0),0);
-  var estEarningsINR = (totViews * 0.08).toFixed(2);
-  var isAdmin = (U.toLowerCase() === ADMIN_USER.toLowerCase());
-
-  var row=(k,i,t,n)=>`<div class="mr" data-a="lib" data-v="${k}"><span>${i} ${t}</span><span class="m">${n}</span></div>`;
-  m.innerHTML=`<div class="chh">${av(U,'l')}<div style="flex:1"><h2>${esc(U)}</h2><div class="m">${handle(U)} · <span data-sc="${esc(U)}">${sc(U)}</span> subscribers</div></div><button class="sbtn" data-a="ch" data-v="${esc(U)}">View channel</button></div>
-  <div class="earning-box"><h3>₹ ${estEarningsINR}</h3><p>Estimated Earnings (Views)</p></div>
-  <div class="stats"><div><b>${mine.filter(x=>x.kind!=='short').length}</b>Videos</div><div><b>${mine.filter(x=>x.kind==='short').length}</b>Shorts</div><div><b>${fmtN(totViews)}</b>Total Views</div></div>
-  <div style="margin-top:12px">
-    ${isAdmin ? `<div class="mr" data-a="lib" data-v="admin_aff" style="background:var(--card);border:2px solid var(--gold);"><span>⭐ Add Admin Affiliate / Sponsor Short</span><span class="m">Admin Only</span></div>`:''}
-    ${row('hist','🕘','History',H.length)}
-    ${row('wl','🕒','Watch later',WL.length)}
-    ${row('liked','👍','Liked videos',D.v.filter(x=>(x.likes||[]).includes(U)).length)}
-    ${row('mine','▶','Your videos',mine.length)}
-    ${row('set','⚙','Channel settings & Adsterra','')}
-    <div class="mr" data-a="theme"><span>🌓 Dark / Light theme</span></div>
-    <div class="mr" data-a="logout"><span>🚪 Switch Channel / Logout</span></div>
-  </div>`;
-}
-
-function adminAffForm(m){
-  m.innerHTML=`<div class="bar"><button class="ib" data-a="lib" data-v="">←</button>Admin Affiliate Short</div>
-  <div class="pad">
-    <h2>Upload Affiliate / Sponsor Short</h2>
-    <p class="m" style="margin-bottom:14px">Yeh short sabhi users ke Shorts feed mein dikhega aur iske niche aapka affiliate buying link aayega.</p>
-    <input id="ati" placeholder="Product Title / Offer Name" maxlength="100">
-    <textarea id="ade" placeholder="Short Description..." rows="2"></textarea>
-    <input id="aurl" placeholder="Affiliate Link (Amazon / Flipkart / Tool Link)" style="border-color:var(--gold)">
-    <input id="afl" type="file" accept="video/*">
-    <div class="pb"><i id="apg"></i></div>
-    <button class="btn gold" id="asv" style="width:100%">Publish Affiliate Short</button>
-    <p id="ast" class="m" style="margin-top:10px"></p>
-  </div>`;
-
-  $('#asv').onclick=()=>{
-    var f=$('#afl').files[0],t=$('#ati').value.trim(),lnk=$('#aurl').value.trim(),st=$('#ast'),b=$('#asv');
-    if(!f||!t||!lnk){st.textContent='Title, Affiliate Link aur Video file sabhi zaroori hain.';return}
-    b.disabled=true;var fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.preset);
-    var x=new XMLHttpRequest();x.open('POST','https://api.cloudinary.com/v1_1/'+CFG.cloudName+'/video/upload');
-    x.upload.onprogress=e=>{if(e.lengthComputable){var p=Math.round(e.loaded/e.total*100);$('#apg').style.width=p+'%';st.textContent='Uploading... '+p+'%'}};
-    x.onerror=()=>{st.textContent='Upload fail hua.';b.disabled=false};
-    x.onload=()=>{
-      var r={};try{r=JSON.parse(x.responseText)}catch(e){}
-      if(!r.secure_url){st.textContent='Upload fail: '+((r.error&&r.error.message)||'Cloudinary check karein');b.disabled=false;return}
-      fs.collection('videos').add({
-        author:U,title:t,desc:$('#ade').value.trim(),kind:'short',isAffiliate:true,affLink:lnk,
-        url:r.secure_url,dur:r.duration||0,views:0,ts:Date.now(),likes:[],dislikes:[],comments:[]
-      }).then(()=>{S.lib='';S.tab='shorts';load()}).catch(err=>{st.textContent='Save fail: '+err.message;b.disabled=false});
-    };
-    x.send(fd);
-  };
-}
-
-function upload(m){
-  m.innerHTML='<div class="pad"><h2>Upload Video / Short</h2><select id="kd"><option value="video">Video (16:9)</option><option value="short">Short (9:16 Vertical)</option></select><input id="ti" placeholder="Video Title" maxlength="100"><textarea id="de" placeholder="Description" rows="3"></textarea><input id="fl" type="file" accept="video/*"><div class="pb"><i id="pg"></i></div><button class="btn" id="sv" style="width:100%">Upload & Publish</button><p id="st" class="m" style="margin-top:10px"></p></div>';
-  $('#sv').onclick=()=>{
-    var f=$('#fl').files[0],t=$('#ti').value.trim(),st=$('#st'),b=$('#sv');
-    if(!f||!t){st.textContent='Title aur video file dono chunein.';return}
-    b.disabled=true;var fd=new FormData();fd.append('file',f);fd.append('upload_preset',CFG.preset);
-    var x=new XMLHttpRequest();x.open('POST','https://api.cloudinary.com/v1_1/'+CFG.cloudName+'/video/upload');
-    x.upload.onprogress=e=>{if(e.lengthComputable){var p=Math.round(e.loaded/e.total*100);$('#pg').style.width=p+'%';st.textContent='Uploading... '+p+'%'}};
-    x.onerror=()=>{st.textContent='Upload fail hua.';b.disabled=false};
-    x.onload=()=>{
-      var r={};try{r=JSON.parse(x.responseText)}catch(e){}
-      if(!r.secure_url){st.textContent='Upload fail: '+((r.error&&r.error.message)||'Cloudinary setup check karein');b.disabled=false;return}
-      var k=$('#kd').value;
-      fs.collection('videos').add({
-        author:U,title:t,desc:$('#de').value.trim(),kind:k,isAffiliate:false,
-        url:r.secure_url,dur:r.duration||0,views:0,ts:Date.now(),likes:[],dislikes:[],comments:[]
-      })
-      .then(()=>{S.tab=k==='short'?'shorts':'home';load()}).catch(err=>{st.textContent='Save fail: '+err.message;b.disabled=false});
-    };
-    x.send(fd);
-  };
-}
-
-function sett(m){
-  var chData = D.c[U] || {};
-  var adScript = chData.adScript || '';
-  m.innerHTML=`<div class="bar"><button class="ib" data-a="lib" data-v="">←</button>Channel Settings</div>`+
-  `<div class="pad">`+
-    `<div class="sec"><h3>Channel Name</h3><input id="nn" value="${esc(U)}" maxlength="20"><button class="btn" data-a="rename" style="width:100%">Naam Badlein</button></div>`+
-    `<div class="sec"><h3>Adsterra Ad Script / Banner</h3><p class="m" style="margin-bottom:8px">Yahan apna Adsterra script tag paste karein taaki aapke channel/videos par aapke ads chalein.</p><textarea id="ads" rows="4" placeholder="Adsterra script code yahan paste karein">${esc(adScript)}</textarea><button class="btn" data-a="saveads" style="width:100%">Save Adsterra Code</button></div>`+
-    `<div class="sec"><h3>Change Password</h3><input id="op" type="password" placeholder="Old password"><input id="np" type="password" placeholder="New password (min 4)"><button class="btn" data-a="cpw" style="width:100%">Update Password</button></div>`+
-  `</div>`;
-}
-
-A.saveads = async () => {
-  var code = $('#ads').value.trim();
-  try {
-    await fs.collection('channels').doc(U).set({ adScript: code }, { merge: true });
-    if(!D.c[U]) D.c[U] = {};
-    D.c[U].adScript = code;
-    toast('Adsterra code successfully save ho gaya!');
-  } catch(e) {
-    toast('Save nahi ho paya, dobara try karein');
+var A={
+  add:function(){location.hash='add'},
+  save:save,
+  home:function(){if(location.hash){location.hash=''}else{route()}},
+  sort:function(v){SORT=v;drawList()},
+  track:function(id,el,e){
+    if(fs&&FV)fs.collection('subpages').doc(id).update({clicks:FV.increment(1)}).catch(function(){});
+    if(e&&el&&el.href){e.preventDefault();openYT(el.href)}
+  },
+  share:function(id){
+    var l=base()+'#'+id;
+    if(navigator.share){navigator.share({title:'Subscribe karo',url:l}).catch(function(){})}
+    else copyText(l,'Link copy ho gaya!');
+  },
+  del:function(id){
+    if(!confirm('Apna channel hatana hai?'))return;
+    fs.collection('subpages').doc(id).delete().then(function(){
+      dropMine(id);ALL=ALL.filter(function(x){return x.id!==id});drawList();toast('Channel hata diya');
+    }).catch(function(){toast('Nahi hata paya')});
   }
 };
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t,e)});
 
-A.rename=async()=>{
-  var nn=$('#nn').value.trim(),old=U;if(!nn||nn===old)return;
-  if(Object.keys(D.c).some(c=>c.toLowerCase()===nn.toLowerCase()&&c.toLowerCase()!==old.toLowerCase()))return toast('Yeh naam pehle se kisi aur ka hai');
-  try{
-    var b=fs.batch(),ad=await fs.collection('auth').doc(old).get();
-    D.v.forEach(x=>{var u={};
-      if(x.author===old)u.author=nn;
-      if((x.comments||[]).some(c=>c.user===old))u.comments=x.comments.map(c=>c.user===old?Object.assign({},c,{user:nn}):c);
-      ['likes','dislikes'].forEach(f=>{if((x[f]||[]).includes(old))u[f]=x[f].map(n=>n===old?nn:n)});
-      if(Object.keys(u).length)b.update(fs.collection('videos').doc(x.id),u)});
-    Object.keys(D.c).forEach(c=>{if(c!==old&&D.c[c].subs.includes(old))b.set(fs.collection('channels').doc(c),{subs:D.c[c].subs.map(n=>n===old?nn:n)},{merge:true})});
-    
-    var oldChData = D.c[old] || {};
-    b.set(fs.collection('channels').doc(nn),Object.assign({}, oldChData, {name:nn,ts:Date.now()}),{merge:true});
-    b.delete(fs.collection('channels').doc(old));
-    if(ad.exists){b.set(fs.collection('auth').doc(nn),ad.data());b.delete(fs.collection('auth').doc(old))}
-    await b.commit();
-    U=nn;localStorage.setItem('tub_user',nn);S.lib='';S.tab='you';toast('Naam badal gaya!');shell();
-  }catch(e){toast('Naam nahi badla, dobara try karein')}
-};
-
-A.cpw=async()=>{
-  var o=$('#op').value,n=$('#np').value;if(n.length<4)return toast('Naya password kam se kam 4 akshar ka ho');
-  try{
-    var ref=fs.collection('auth').doc(U),ad=await ref.get();
-    if(ad.exists&&await hp(ad.data().salt,o)!==ad.data().ph)return toast('Purana password galat hai');
-    var salt=rs();await ref.set({salt:salt,ph:await hp(salt,n),ts:Date.now()});
-    $('#op').value='';$('#np').value='';toast('Password successfully update ho gaya!');
-  }catch(e){toast('Network check karein')}
-};
-
-var NAV=[];
-function push(){NAV.push(Object.assign({},S));if(NAV.length>30)NAV.shift()}
-function updBk(){var b=$('#bk');if(b)b.style.display=($('#ov')||S.lib||NAV.length||S.tab!=='home')?'':'none'}
-function appBack(){
-  if($('#ov')){closeOv();return true}
-  if(S.lib){S.lib='';render();return true}
-  if(NAV.length){Object.assign(S,NAV.pop());render();return true}
-  if(S.tab!=='home'){S.tab='home';render();return true}
-  return false;
+function route(){
+  var h=location.hash.slice(1);
+  if(h==='add')addPage();
+  else if(/^[a-z0-9]{6}$/.test(h))showPage(h);
+  else homePage();
 }
-A.back=appBack;
-history.replaceState({r:1},'');history.pushState({a:1},'');
-addEventListener('popstate',()=>{if(appBack())history.pushState({a:1},'');else history.back()});
-
-if(!U)login();else{reg(U);shell()}
+addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>
+￼EnterYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Channels</title>
+<!-- Global / Default Adsterra Script -->
+<script data-cfasync="false" src="https://bauval.org/14/c32238a41022cd95ee8ffb061711ad0c"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--bg:#f3f0ff;--ink:#1b1340;--mute:#6a6490;--card:#fff;--line:#d9d3f5;--yt:#e62117;--wa:#1faa55;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}}
+:root[data-theme="dark"]{--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}
+p{color:var(--mute);margin:0 0 18px;font-size:16px;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:3px solid #1877f2;outline-offset:1px}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px;text-align:left}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;text-align:center;cursor:pointer;margin-top:14px}
+.btn:active,.sub:active{transform:scale(.97)}
+.btn:disabled{opacity:.6}
+.dark{background:var(--ink);color:var(--bg)}
+.yt{background:var(--yt)}
+.mini{border:0;background:var(--ink);color:var(--bg);border-radius:20px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chips{display:flex;gap:8px;margin:12px 0 4px}
+.chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t small{color:var(--mute);font-size:13px}
+.sub{background:var(--yt);color:#fff;border-radius:20px;padding:10px 14px;font-weight:800;font-size:14px;text-decoration:none}
+.ic{border:0;background:none;color:var(--mute);font-size:18px;padding:6px;cursor:pointer}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;margin-top:18px;cursor:pointer;display:block;margin-left:auto;margin-right:auto}
+.err{color:var(--yt);font-weight:700;margin-top:12px;min-height:1.2em}
+.center{text-align:center}
+.hero{text-align:center;padding:32px 0 6px}
+.hero .av{width:84px;height:84px;margin:0 auto 14px;font-size:36px}
+.btn:focus-visible,.mini:focus-visible,.chip:focus-visible,.sub:focus-visible,.ic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:600;z-index:9}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var CFG={apiKey:"AIzaSyDxxvZz4cMMVMVB7DnbVrqb3iM2i4lBaC8",authDomain:"tub-video.firebaseapp.com",projectId:"tub-video",appId:"1:735112414517:web:664544d7093ea97aeb387c"};
+var app=document.getElementById('app'),fs=null,FV=null,ALL=[],SORT='new';
+function $(id){return document.getElementById(id)}
+try{firebase.initializeApp(CFG);fs=firebase.firestore();FV=firebase.firestore.FieldValue;try{fs.settings({experimentalForceLongPolling:true})}catch(e){}}catch(e){}
+
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+function colr(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return'hsl('+h+',65%,45%)'}
+function newId(){var c='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(6),s='';crypto.getRandomValues(a);for(var i=0;i<6;i++)s+=c[a[i]%c.length];return s}
+function base(){return location.href.split('#')[0]}
+function mine(){try{return JSON.parse(localStorage.getItem('sub_mine'))||[]}catch(e){return[]}}
+function addMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().concat(id)))}catch(e){}}
+function dropMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().filter(function(i){return i!==id})))}catch(e){}}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){prompt('Link copy karo:',t)})}
+  else{prompt('Link copy karo:',t)}
+}
+
+function cleanYT(u){
+  u=(u||'').trim();if(!u)return null;
+  if(u.charAt(0)==='@')u='https://www.youtube.com/'+u;
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  var x;try{x=new URL(u)}catch(e){return null}
+  var h=x.hostname.toLowerCase();
+  if(!(h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'))return null;
+  x.protocol='https:';x.searchParams.set('sub_confirmation','1');
+  return x.href;
+}
+function handleOf(u){try{var m=new URL(u).pathname.match(/^\/(@[^\/]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return''}}
+function nameOf(x){return x.name||x.label||'YouTube Channel'}
+function initial(n){return esc((Array.from(n)[0]||'?').toUpperCase())}
+
+/* ---------- Home: sab channels ---------- */
+async function homePage(){
+  document.title='Channels';
+  app.innerHTML='<div class="top"><h1>Channels</h1><button class="mini" data-a="add">+ Apna channel jodo</button></div>'+
+  '<input id="q" placeholder="Channel search karo..." autocomplete="off" aria-label="Search">'+
+  '<div class="chips"><button class="chip" id="cn" data-a="sort" data-v="new">Naye</button><button class="chip" id="cp" data-a="sort" data-v="pop">Popular</button></div>'+
+  '<div id="list"><p>Load ho raha hai...</p></div>';
+  $('q').oninput=drawList;
+  if(!fs){$('list').innerHTML='<p>Internet check karo, phir dobara try karo.</p>';return}
+  try{
+    var q=await fs.collection('subpages').orderBy('ts','desc').limit(200).get();
+    ALL=q.docs.map(function(d){var x=d.data();x.id=d.id;return x});
+    drawList();
+  }catch(e){$('list').innerHTML='<p>Channels load nahi hue. Firestore rules check karo.</p>'}
+}
+function drawList(){
+  if(!$('list'))return;
+  $('cn').classList.toggle('on',SORT==='new');$('cp').classList.toggle('on',SORT==='pop');
