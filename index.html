@@ -15,7 +15,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+body.introb{background:#0f0f0f;color:#fff}
 main{width:100%;max-width:520px;padding:20px 16px 48px}
+main.intro{padding:0 0 80px}
 h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}
 p{color:var(--mute);margin:0 0 18px;font-size:16px;line-height:1.5}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -45,13 +47,35 @@ label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px;text-align:
 .hero .av{width:84px;height:84px;margin:0 auto 14px;font-size:36px}
 .btn:focus-visible,.mini:focus-visible,.chip:focus-visible,.sub:focus-visible,.ic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:600;z-index:9}
+/* ---- YouTube-style intro ---- */
+.ybar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;font-size:22px}
+.yhead{display:flex;gap:18px;align-items:center;padding:8px 18px}
+.yav{width:86px;height:86px;border-radius:50%;flex:none;background:conic-gradient(#ff5a1f,#ffd400,#1fa2ff,#ff5a1f);display:flex;align-items:center;justify-content:center;font-size:34px}
+.yhead h2{margin:0;font-size:26px;font-weight:800;line-height:1.15}
+.yhead .h{font-weight:700;margin-top:4px}
+.yhead .s{color:#aaa;font-size:14px;margin-top:2px}
+.ydesc{padding:10px 18px;color:#bbb;font-size:15px}
+.ydesc b{color:#fff}
+.yact{display:flex;gap:10px;padding:8px 18px}
+.yact button{flex:1;border:0;border-radius:24px;padding:15px 0;font:inherit;font-size:17px;font-weight:700;cursor:pointer;background:#272727;color:#fff}
+.yact .ys{background:#f1f1f1;color:#0f0f0f}
+.yact .ys.done{background:#272727;color:#fff}
+.ychips{display:flex;gap:8px;padding:14px 18px}
+.ychips span{background:#272727;border-radius:10px;padding:8px 15px;font-size:15px;font-weight:600}
+.ychips .on{background:#f1f1f1;color:#0f0f0f}
+.ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.yt3{aspect-ratio:9/16;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden;border:0;color:#fff}
+.yt3 i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:15px;font-weight:600;text-shadow:0 1px 3px #000}
+.ynav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0f0f0f;border-top:1px solid #272727;padding-bottom:env(safe-area-inset-bottom,0px)}
+.ynav div{width:100%;max-width:520px;display:flex;justify-content:space-around;padding:8px 0;font-size:11px;color:#fff;text-align:center}
+.ynav span{display:block;font-size:22px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
 var CFG={apiKey:"AIzaSyDxxvZz4cMMVMVB7DnbVrqb3iM2i4lBaC8",authDomain:"tub-video.firebaseapp.com",projectId:"tub-video",appId:"1:735112414517:web:664544d7093ea97aeb387c"};
-var app=document.getElementById('app'),fs=null,FV=null,ALL=[],SORT='new';
+var app=document.getElementById('app'),fs=null,FV=null,ALL=[],SORT='new',SEEN=false;
 function $(id){return document.getElementById(id)}
 try{firebase.initializeApp(CFG);fs=firebase.firestore();FV=firebase.firestore.FieldValue;try{fs.settings({experimentalForceLongPolling:true})}catch(e){}}catch(e){}
 
@@ -81,6 +105,29 @@ function cleanYT(u){
 function handleOf(u){try{var m=new URL(u).pathname.match(/^\/(@[^\/]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return''}}
 function nameOf(x){return x.name||x.label||'YouTube Channel'}
 function initial(n){return esc((Array.from(n)[0]||'?').toUpperCase())}
+
+/* ---------- Starting page: YouTube channel jaisa ---------- */
+function introPage(){
+  document.title='RJ GAMER - YouTube';
+  var T=[['linear-gradient(160deg,#1b1240,#c0268f 60%,#18b8d8)','👩‍🎤','2 views'],
+  ['linear-gradient(#333,#222)','🧱','3 views'],
+  ['linear-gradient(#444,#2a2a2a)','🧍','4 views'],
+  ['linear-gradient(#2b1030,#111)','🎮','2 views'],
+  ['linear-gradient(#2a3550,#1c2230)','🦺','24 views'],
+  ['linear-gradient(#3a3a3a,#1e1e24)','🏎️','13 views'],
+  ['linear-gradient(#0b0b0b,#103a1c)','💰','Free paise'],
+  ['linear-gradient(#b0121b,#4a0508)','▶️','Video'],
+  ['linear-gradient(#222,#0f0f0f)','📺','Tub Video Pro']];
+  var g=T.map(function(t){return'<button class="yt3" style="background:'+t[0]+'" data-a="isub" aria-label="Open">'+t[1]+'<i>'+t[2]+'</i></button>'}).join('');
+  document.body.classList.add('introb');app.className='intro';
+  app.innerHTML='<div class="ybar"><span>&#8592;</span><span>&#128269; &nbsp;&#8942;</span></div>'+
+  '<div class="yhead"><div class="yav">🎮</div><div><h2>RJ GAMER</h2><div class="h">@rjgaming-w4f</div><div class="s">34 subscribers • 9 videos</div></div></div>'+
+  '<div class="ydesc">🔥 WELCOME TO BATTLEX 3D! 🎮 <b>...more</b></div>'+
+  '<div class="yact"><button class="ys" id="ys" data-a="isub">Subscribe</button><button data-a="isub">&#128101; Community</button></div>'+
+  '<div class="ychips"><span class="on">Latest</span><span>Popular</span><span>Oldest</span></div>'+
+  '<div class="ygrid">'+g+'</div>'+
+  '<div class="ynav"><div><b><span>&#8962;</span>Home</b><b><span>&#9889;</span>Shorts</b><b><span>&#10133;</span>&nbsp;</b><b><span>&#128250;</span>Subscriptions</b><b><span>&#128100;</span>You</b></div></div>';
+}
 
 /* ---------- Home: sab channels ---------- */
 async function homePage(){
@@ -173,6 +220,11 @@ function openYT(u){
 }
 
 var A={
+  isub:function(v,el){
+    SEEN=true;
+    var b=$('ys');if(b){b.textContent='Subscribed ✓';b.classList.add('done')}
+    setTimeout(route,450);
+  },
   add:function(){location.hash='add'},
   save:save,
   home:function(){if(location.hash){location.hash=''}else{route()}},
@@ -197,8 +249,10 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-a]')
 
 function route(){
   var h=location.hash.slice(1);
+  document.body.classList.remove('introb');app.className='';
   if(h==='add')addPage();
   else if(/^[a-z0-9]{6}$/.test(h))showPage(h);
+  else if(!SEEN)introPage();
   else homePage();
 }
 addEventListener('hashchange',route);
@@ -206,105 +260,3 @@ route();
 </script>
 </body>
 </html>
-￼EnterYPE html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Channels</title>
-<!-- Global / Default Adsterra Script -->
-<script data-cfasync="false" src="https://bauval.org/14/c32238a41022cd95ee8ffb061711ad0c"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>
-:root{--bg:#f3f0ff;--ink:#1b1340;--mute:#6a6490;--card:#fff;--line:#d9d3f5;--yt:#e62117;--wa:#1faa55;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}}
-:root[data-theme="dark"]{--bg:#14102b;--ink:#f1eeff;--mute:#a49fcb;--card:#1f1a3d;--line:#3a3366}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
-main{width:100%;max-width:520px;padding:20px 16px 48px}
-h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}
-p{color:var(--mute);margin:0 0 18px;font-size:16px;line-height:1.5}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
-input:focus{outline:3px solid #1877f2;outline-offset:1px}
-label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px;text-align:left}
-.btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;text-align:center;cursor:pointer;margin-top:14px}
-.btn:active,.sub:active{transform:scale(.97)}
-.btn:disabled{opacity:.6}
-.dark{background:var(--ink);color:var(--bg)}
-.yt{background:var(--yt)}
-.mini{border:0;background:var(--ink);color:var(--bg);border-radius:20px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.chips{display:flex;gap:8px;margin:12px 0 4px}
-.chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
-.av{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800}
-.t{flex:1;min-width:0}
-.t b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.t small{color:var(--mute);font-size:13px}
-.sub{background:var(--yt);color:#fff;border-radius:20px;padding:10px 14px;font-weight:800;font-size:14px;text-decoration:none}
-.ic{border:0;background:none;color:var(--mute);font-size:18px;padding:6px;cursor:pointer}
-.link{background:none;border:0;color:var(--mute);font:inherit;font-size:15px;text-decoration:underline;margin-top:18px;cursor:pointer;display:block;margin-left:auto;margin-right:auto}
-.err{color:var(--yt);font-weight:700;margin-top:12px;min-height:1.2em}
-.center{text-align:center}
-.hero{text-align:center;padding:32px 0 6px}
-.hero .av{width:84px;height:84px;margin:0 auto 14px;font-size:36px}
-.btn:focus-visible,.mini:focus-visible,.chip:focus-visible,.sub:focus-visible,.ic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:600;z-index:9}
-</style>
-</head>
-<body>
-<main id="app"></main>
-<script>
-var CFG={apiKey:"AIzaSyDxxvZz4cMMVMVB7DnbVrqb3iM2i4lBaC8",authDomain:"tub-video.firebaseapp.com",projectId:"tub-video",appId:"1:735112414517:web:664544d7093ea97aeb387c"};
-var app=document.getElementById('app'),fs=null,FV=null,ALL=[],SORT='new';
-function $(id){return document.getElementById(id)}
-try{firebase.initializeApp(CFG);fs=firebase.firestore();FV=firebase.firestore.FieldValue;try{fs.settings({experimentalForceLongPolling:true})}catch(e){}}catch(e){}
-
-function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
-function colr(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return'hsl('+h+',65%,45%)'}
-function newId(){var c='abcdefghjkmnpqrstuvwxyz23456789',a=new Uint8Array(6),s='';crypto.getRandomValues(a);for(var i=0;i<6;i++)s+=c[a[i]%c.length];return s}
-function base(){return location.href.split('#')[0]}
-function mine(){try{return JSON.parse(localStorage.getItem('sub_mine'))||[]}catch(e){return[]}}
-function addMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().concat(id)))}catch(e){}}
-function dropMine(id){try{localStorage.setItem('sub_mine',JSON.stringify(mine().filter(function(i){return i!==id})))}catch(e){}}
-function copyText(t,msg){
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg)},function(){prompt('Link copy karo:',t)})}
-  else{prompt('Link copy karo:',t)}
-}
-
-function cleanYT(u){
-  u=(u||'').trim();if(!u)return null;
-  if(u.charAt(0)==='@')u='https://www.youtube.com/'+u;
-  if(!/^https?:\/\//i.test(u))u='https://'+u;
-  var x;try{x=new URL(u)}catch(e){return null}
-  var h=x.hostname.toLowerCase();
-  if(!(h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'))return null;
-  x.protocol='https:';x.searchParams.set('sub_confirmation','1');
-  return x.href;
-}
-function handleOf(u){try{var m=new URL(u).pathname.match(/^\/(@[^\/]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return''}}
-function nameOf(x){return x.name||x.label||'YouTube Channel'}
-function initial(n){return esc((Array.from(n)[0]||'?').toUpperCase())}
-
-/* ---------- Home: sab channels ---------- */
-async function homePage(){
-  document.title='Channels';
-  app.innerHTML='<div class="top"><h1>Channels</h1><button class="mini" data-a="add">+ Apna channel jodo</button></div>'+
-  '<input id="q" placeholder="Channel search karo..." autocomplete="off" aria-label="Search">'+
-  '<div class="chips"><button class="chip" id="cn" data-a="sort" data-v="new">Naye</button><button class="chip" id="cp" data-a="sort" data-v="pop">Popular</button></div>'+
-  '<div id="list"><p>Load ho raha hai...</p></div>';
-  $('q').oninput=drawList;
-  if(!fs){$('list').innerHTML='<p>Internet check karo, phir dobara try karo.</p>';return}
-  try{
-    var q=await fs.collection('subpages').orderBy('ts','desc').limit(200).get();
-    ALL=q.docs.map(function(d){var x=d.data();x.id=d.id;return x});
-    drawList();
-  }catch(e){$('list').innerHTML='<p>Channels load nahi hue. Firestore rules check karo.</p>'}
-}
-function drawList(){
-  if(!$('list'))return;
-  $('cn').classList.toggle('on',SORT==='new');$('cp').classList.toggle('on',SORT==='pop');
