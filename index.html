@@ -55,6 +55,7 @@ input[type=range]{accent-color:var(--ac)}
 <div><label>Video format</label><select id="asp"><option value="p" selected>📱 9:16 (Reels / Shorts)</option><option value="l">🖥️ 16:9 (YouTube)</option></select></div>
 <div><label>Quality</label><select id="qual"><option value="0" selected>⚡ Fast (kam lag)</option><option value="1">✨ Best</option></select></div>
 <div><label>Environment (scale)</label><select id="env"><option value="1" selected>🏘️ Ghar, ped, badal</option><option value="0">Khali ground</option></select></div>
+<div><label>Sound</label><select id="snd"><option value="1" selected>🔊 On (video mein bhi)</option><option value="0">🔇 Off</option></select></div>
 <div id="vres"><label>Video ready ✓ (save: video par long-press ya ⋮ menu)</label><video id="vplay" controls playsinline></video></div>
 </div>
 <input type="file" id="sky" accept="image/*" hidden><input type="file" id="glb" accept=".glb" hidden><input type="file" id="img" accept="image/*" hidden>
@@ -233,7 +234,7 @@ function ui(){
 }
 function reset(){if(!mesh)return;mesh.count=0;shown=0;el=0;state='idle';$('go').textContent='▶ Start';$('st').textContent='Ready · '+total+' blocks';R.shadowMap.needsUpdate=true;ui()}
 function begin(){rate=total/(+$('len').value);state='building';$('go').textContent='⏸ Pause';$('st').textContent='Building…'}
-$('go').onclick=()=>{if(!mesh)return;if(state==='done')reset();if(state==='idle')begin();else if(state==='building'){state='paused';$('go').textContent='▶ Resume';$('st').textContent='Paused'}else if(state==='paused'){state='building';$('go').textContent='⏸ Pause';$('st').textContent='Building…'}};
+$('go').onclick=()=>{if(!mesh)return;initAudio();if(state==='done')reset();if(state==='idle')begin();else if(state==='building'){state='paused';$('go').textContent='▶ Resume';$('st').textContent='Paused'}else if(state==='paused'){state='building';$('go').textContent='⏸ Pause';$('st').textContent='Building…'}};
 $('reset').onclick=reset;
 $('qual').addEventListener('change',()=>{R.setPixelRatio(PR());resize()});
 $('env').addEventListener('change',buildEnv);
@@ -260,24 +261,56 @@ $('img').addEventListener('change',e=>{
 const rc=document.createElement('canvas'),rctx=rc.getContext('2d');rc.width=720;rc.height=1280;let vUrl=null;
 $('vid').onclick=()=>{
   if(rec||!mesh)return;
+  initAudio();
   if(!window.MediaRecorder||!rc.captureStream){$('st').textContent='Is browser mein video recording nahi hai';return}
   // recording size follows the chosen format: 720x1280 (9:16) or 1280x720 (16:9)
   const L=isLand();rc.width=L?1280:720;rc.height=L?720:1280;
   reset();$('vres').style.display='none';$('asp').disabled=true;
   R.setPixelRatio(Math.min(3.5,Math.max(1,rc.width/view.clientWidth)));resize();
-  const mt=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'',ch=[];
-  let r;try{r=new MediaRecorder(rc.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:5e6}:{videoBitsPerSecond:5e6})}catch(x){$('asp').disabled=false;R.setPixelRatio(PR());resize();$('st').textContent='Recorder start nahi hua';return}
+  const mt=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'',ch=[];
+  let r;try{const cs=rc.captureStream(30);if(AC&&$('snd').value==='1')adest.stream.getAudioTracks().forEach(t=>cs.addTrack(t));r=new MediaRecorder(cs,mt?{mimeType:mt,videoBitsPerSecond:5e6,audioBitsPerSecond:128e3}:{videoBitsPerSecond:5e6})}catch(x){$('asp').disabled=false;R.setPixelRatio(PR());resize();$('st').textContent='Recorder start nahi hua';return}
   r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   r.onstop=()=>{rec=null;$('asp').disabled=false;R.setPixelRatio(PR());resize();$('vid').textContent='🎬 Video banao';const ty=(r.mimeType||mt||'video/webm').split(';')[0];if(vUrl)URL.revokeObjectURL(vUrl);vUrl=URL.createObjectURL(new Blob(ch,{type:ty}));$('vplay').src=vUrl;$('vres').style.display='block';$('st').textContent='Video ready ✓ ('+(L?'16:9':'9:16')+')';$('vres').scrollIntoView({behavior:'smooth',block:'nearest'})};
   rec=r;recEnd=0;r.start(500);$('vid').textContent='● Recording…';begin();
 };
+// sound: block-placing ticks while building + chime at the end (also goes into the recorded video)
+let AC=null,adest=null,aMaster=null,tAcc=0;
+function initAudio(){
+  if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();aMaster=AC.createGain();aMaster.gain.value=.6;aMaster.connect(AC.destination);adest=AC.createMediaStreamDestination();aMaster.connect(adest)}catch(e){AC=null}
+}
+let nbuf=null;
+function noiseBuf(){if(nbuf)return nbuf;const n=AC.sampleRate*.5|0;nbuf=AC.createBuffer(1,n,AC.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return nbuf}
+// Minecraft-style block place: filtered noise "crunch" + short low thud, slightly different every time
+function tick(t,f){
+  const k=f/250,stone=Math.random()<.6;
+  const s=AC.createBufferSource();s.buffer=noiseBuf();s.playbackRate.value=.8+Math.random()*.5;
+  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(stone?1100:1700)*k*(.8+Math.random()*.4);bp.Q.value=.8;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;
+  const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1.6,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.09+Math.random()*.05);
+  s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(aMaster);s.start(t,Math.random()*.3,.2);
+  const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.setValueAtTime(160*k,t);o.frequency.exponentialRampToValueAtTime(52*k,t+.09);
+  og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.8,t+.005);og.gain.exponentialRampToValueAtTime(.001,t+.11);
+  o.connect(og);og.connect(aMaster);o.start(t);o.stop(t+.13);
+}
+function buildSound(dt){
+  if(!AC||$('snd').value!=='1')return;
+  tAcc+=dt*11;let n=0;const p=total?shown/total:0;
+  while(tAcc>=1&&n<4){tAcc-=1;n++;tick(AC.currentTime+n*.012+Math.random()*.02,215+p*50+Math.random()*70)}
+  if(tAcc>4)tAcc=0;
+}
+function doneSound(){
+  if(!AC||$('snd').value!=='1')return;
+  // level-up style rising pings
+  [659.25,783.99,987.77,1318.5,1567.98].forEach((f,i)=>{const t=AC.currentTime+i*.09;[1,2].forEach((h,j)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(j?.08:.28,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+(i===4?.7:.25));o.connect(g);g.connect(aMaster);o.start(t);o.stop(t+.75)})});
+}
 // loop
 let last=performance.now(),uiT=0,sfc=0;
 function loop(now){
   const dt=Math.min((now-last)/1e3,.1);last=now;
   if(state==='building'){
-    el+=dt;shown=Math.min(total,shown+rate*dt);mesh.count=Math.floor(shown);if((++sfc&3)===0)R.shadowMap.needsUpdate=true;
-    if(shown>=total){state='done';$('go').textContent='▶ Start';$('st').textContent='Print complete ✓'}
+    el+=dt;shown=Math.min(total,shown+rate*dt);mesh.count=Math.floor(shown);if((++sfc&3)===0)R.shadowMap.needsUpdate=true;buildSound(dt);
+    if(shown>=total){state='done';doneSound();$('go').textContent='▶ Start';$('st').textContent='Print complete ✓'}
   }
   if(rec&&state==='done'){recEnd+=dt;if(recEnd>4&&rec.state==='recording')rec.stop()}
   camTick(dt);skyM.position.copy(camera.position);R.render(scene,camera);
